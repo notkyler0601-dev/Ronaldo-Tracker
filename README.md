@@ -32,6 +32,8 @@ Predictions combine:
 4. Opponent strength (FIFA ranking proxy)
 5. Stage difficulty multiplier (knockout rounds reduce expected output)
 
+The result is a scenario estimate for exploration and should not be treated as a guarantee or betting model.
+
 ## Project structure
 
 ```
