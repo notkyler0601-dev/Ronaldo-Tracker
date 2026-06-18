@@ -15,6 +15,7 @@
       </a>
       <div class="nav-links">
         <a href="#stats">Stats</a>
+        <a href="#worldcup-2026">2026</a>
         <a href="#prediction">Prediction</a>
         <a href="#timeline">Timeline</a>
       </div>
@@ -22,15 +23,15 @@
 
     <section class="hero-grid" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">Portugal • FIFA World Cup • 2006-2022</p>
-        <h1>Track Cristiano Ronaldo's World Cup record and project his next match.</h1>
+        <p class="eyebrow">Portugal • FIFA World Cup • 2006-2026</p>
+        <h1>Track Cristiano Ronaldo's World Cup record and 2026 performance.</h1>
         <p class="hero-intro">
-          Explore tournament-by-tournament output, scoring trends, and a scenario-based
-          performance forecast that responds to minutes, opponent difficulty, Portugal's
-          chance creation, penalties, and match pressure.
+          Explore tournament-by-tournament output, log match stats from the 2026 World Cup,
+          and run a scenario-based forecast that responds to minutes, opponent difficulty,
+          Portugal's chance creation, penalties, and match pressure.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#prediction">Predict a performance</a>
+          <a class="button primary" href="#worldcup-2026">Track 2026 stats</a>
           <a class="button secondary" href="#stats">View career stats</a>
         </div>
       </div>
@@ -38,7 +39,7 @@
       <aside class="hero-card" aria-label="Career summary">
         <span class="card-kicker">World Cup career</span>
         <div class="total-goals" id="hero-goals">8</div>
-        <p>goals across five tournaments</p>
+        <p id="hero-summary-text">goals across tracked tournaments</p>
         <div class="quick-stats" id="quick-stats"></div>
       </aside>
     </section>
@@ -87,6 +88,142 @@
       </div>
     </section>
 
+    <section class="section" id="worldcup-2026">
+      <div class="section-heading">
+        <p class="eyebrow">Current tournament</p>
+        <h2>2026 World Cup tracker</h2>
+        <p>
+          Add Ronaldo's 2026 match stats as the tournament progresses. Entries are saved
+          in this browser, rolled into the career totals, and can be blended into the
+          performance prediction model.
+        </p>
+      </div>
+
+      <div class="tracker-grid">
+        <div>
+          <div class="tracker-header">
+            <div>
+              <span class="status-dot"></span>
+              <span>2026 finals: Canada, Mexico, United States</span>
+            </div>
+            <button class="text-button" id="clear-2026-data" type="button">Clear tracker</button>
+          </div>
+
+          <div class="stat-grid tracker-cards" id="tracker-2026-cards" aria-label="2026 World Cup totals"></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Match log</p>
+                <h3>Ronaldo 2026 appearances</h3>
+              </div>
+              <span class="pill" id="tracker-match-count">0 matches logged</span>
+            </div>
+            <div class="table-wrap">
+              <table class="tracker-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Stage</th>
+                    <th>Opponent</th>
+                    <th>Result</th>
+                    <th>Min</th>
+                    <th>G</th>
+                    <th>A</th>
+                    <th>Shots</th>
+                    <th>xG</th>
+                    <th>xA</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="tracker-2026-table"></tbody>
+              </table>
+            </div>
+            <p class="empty-state" id="tracker-empty-state">
+              No 2026 matches logged yet. Add a match below to start tracking live tournament form.
+            </p>
+          </div>
+        </div>
+
+        <form class="panel tracker-form" id="tracker-2026-form">
+          <div class="panel-header form-heading">
+            <div>
+              <p class="eyebrow">Add match</p>
+              <h3>Log a 2026 performance</h3>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Match date
+              <input id="match-date" type="date">
+            </label>
+            <label>
+              Stage
+              <select id="match-stage">
+                <option>Group stage</option>
+                <option>Round of 32</option>
+                <option>Round of 16</option>
+                <option>Quarter-final</option>
+                <option>Semi-final</option>
+                <option>Third-place match</option>
+                <option>Final</option>
+              </select>
+            </label>
+            <label>
+              Opponent
+              <input id="match-opponent" type="text" placeholder="e.g. Spain" required>
+            </label>
+            <label>
+              Result/status
+              <input id="match-result" type="text" placeholder="e.g. 2-1 W">
+            </label>
+            <label>
+              Started?
+              <select id="match-started">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </label>
+            <label>
+              Minutes
+              <input id="match-minutes" type="number" min="0" max="130" value="0">
+            </label>
+            <label>
+              Goals
+              <input id="match-goals" type="number" min="0" max="10" value="0">
+            </label>
+            <label>
+              Assists
+              <input id="match-assists" type="number" min="0" max="10" value="0">
+            </label>
+            <label>
+              Shots
+              <input id="match-shots" type="number" min="0" max="20" value="0">
+            </label>
+            <label>
+              Shots on target
+              <input id="match-shots-on-target" type="number" min="0" max="20" value="0">
+            </label>
+            <label>
+              xG
+              <input id="match-xg" type="number" min="0" max="5" step="0.01" value="0">
+            </label>
+            <label>
+              xA
+              <input id="match-xa" type="number" min="0" max="5" step="0.01" value="0">
+            </label>
+            <label class="full-field">
+              Notes
+              <textarea id="match-notes" rows="3" placeholder="Penalty goal, late substitute, key chance, etc."></textarea>
+            </label>
+          </div>
+
+          <button class="button primary form-button" type="submit">Add 2026 match</button>
+        </form>
+      </div>
+    </section>
+
     <section class="section split" id="prediction">
       <div class="section-heading sticky-copy">
         <p class="eyebrow">Forecast lab</p>
@@ -129,6 +266,10 @@
             Match pressure
             <span id="pressure-value">Knockout intensity</span>
             <input id="pressure" type="range" min="1" max="5" value="4" step="1">
+          </label>
+          <label class="checkbox-control">
+            <input id="include-2026-form" type="checkbox" checked>
+            Blend logged 2026 form into prediction
           </label>
         </form>
 
@@ -178,8 +319,9 @@
 
   <footer class="footer">
     <p>
-      Data focuses on senior men's FIFA World Cup finals appearances. Prediction output is
-      an explanatory model built from historical tournament rates and user-selected context.
+      Data focuses on senior men's FIFA World Cup finals appearances. 2026 match entries
+      are saved locally in your browser. Prediction output is an explanatory model built
+      from historical tournament rates, logged 2026 form, and user-selected context.
     </p>
   </footer>
 
