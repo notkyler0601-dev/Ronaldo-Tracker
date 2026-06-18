@@ -1,188 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track Cristiano Ronaldo's FIFA World Cup statistics and get AI-powered performance predictions for the 2026 tournament." />
   <title>Ronaldo World Cup Tracker</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header class="hero">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="Ronaldo World Cup Tracker home">
-        <span class="brand-mark">CR7</span>
-        <span>World Cup Tracker</span>
-      </a>
-      <div class="nav-links">
-        <a href="#stats">Stats</a>
-        <a href="#prediction">Prediction</a>
-        <a href="#timeline">Timeline</a>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Live · 2026 World Cup in progress · Updated <span id="last-updated"></span>
       </div>
+      <h1 id="player-name">Cristiano Ronaldo</h1>
+      <p>World Cup career tracker &amp; performance predictor — from his 2006 debut to his record-breaking sixth tournament.</p>
+    </header>
+
+    <div class="stats-grid" id="career-stats"></div>
+
+  <div class="projection-banner" id="projection-banner"></div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="tab-overview">Overview</button>
+      <button class="nav-tab" data-tab="tab-matches">Match Log</button>
+      <button class="nav-tab" data-tab="tab-predictions">Predictions</button>
+      <button class="nav-tab" data-tab="tab-charts">Analytics</button>
     </nav>
 
-    <section class="hero-grid" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow">Portugal • FIFA World Cup • 2006-2022</p>
-        <h1>Track Cristiano Ronaldo's World Cup record and project his next match.</h1>
-        <p class="hero-intro">
-          Explore tournament-by-tournament output, scoring trends, and a scenario-based
-          performance forecast that responds to minutes, opponent difficulty, Portugal's
-          chance creation, penalties, and match pressure.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#prediction">Predict a performance</a>
-          <a class="button secondary" href="#stats">View career stats</a>
+    <!-- Overview -->
+    <div id="tab-overview" class="tab-panel active">
+      <section>
+        <div class="section-header">
+          <h2>Tournament History</h2>
+          <span class="subtitle">6 World Cups · 2006 – 2026</span>
         </div>
-      </div>
-
-      <aside class="hero-card" aria-label="Career summary">
-        <span class="card-kicker">World Cup career</span>
-        <div class="total-goals" id="hero-goals">8</div>
-        <p>goals across five tournaments</p>
-        <div class="quick-stats" id="quick-stats"></div>
-      </aside>
-    </section>
-  </header>
-
-  <main>
-    <section class="section" id="stats">
-      <div class="section-heading">
-        <p class="eyebrow">Career snapshot</p>
-        <h2>World Cup production at a glance</h2>
-        <p>
-          Ronaldo became the first men's player to score in five World Cups. The tracker
-          highlights his goals, appearances, minutes, and direct goal involvement by tournament.
-        </p>
-      </div>
-
-      <div class="stat-grid" id="career-cards" aria-label="Career totals"></div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <p class="eyebrow">Tournament table</p>
-            <h3>Stats by World Cup</h3>
-          </div>
-          <span class="pill">Public tournament records</span>
+        <div class="card">
+          <div class="tournament-list" id="tournament-list"></div>
         </div>
-        <div class="table-wrap">
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>World Cup Records</h2>
+        </div>
+        <div class="card">
+          <ul class="records-list" id="records-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Match Log -->
+    <div id="tab-matches" class="tab-panel">
+      <section>
+        <div class="section-header">
+          <h2>Match-by-Match Log</h2>
+          <select id="year-filter" class="filter-select">
+            <option value="all">All tournaments</option>
+          </select>
+        </div>
+        <div class="card match-table-wrap">
           <table>
             <thead>
               <tr>
+                <th>Date</th>
                 <th>Year</th>
-                <th>Host</th>
-                <th>Age</th>
-                <th>Apps</th>
-                <th>Starts</th>
-                <th>Minutes</th>
+                <th>Opponent</th>
+                <th>Result</th>
+                <th>Stage</th>
                 <th>Goals</th>
                 <th>Assists</th>
-                <th>G+A/90</th>
-                <th>Portugal finish</th>
+                <th>Min</th>
+                <th>Notes</th>
               </tr>
             </thead>
-            <tbody id="stats-table"></tbody>
+            <tbody id="match-tbody"></tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="section split" id="prediction">
-      <div class="section-heading sticky-copy">
-        <p class="eyebrow">Forecast lab</p>
-        <h2>Predict Ronaldo's next World Cup performance</h2>
-        <p>
-          This model is intentionally transparent: it starts from Ronaldo's historical
-          World Cup per-90 rates, weights recent tournaments more heavily, then adjusts
-          for the match situation you choose.
-        </p>
-        <ul class="model-notes">
-          <li>Best used as a scenario estimate, not a betting or certainty tool.</li>
-          <li>Assumes Ronaldo is available and selected for Portugal.</li>
-          <li>Penalty likelihood increases goal expectation more than open-play assists.</li>
-        </ul>
-      </div>
-
-      <div class="prediction-panel">
-        <form class="controls" id="prediction-form">
-          <label>
-            Expected minutes
-            <span id="minutes-value">70</span>
-            <input id="minutes" type="range" min="10" max="120" value="70" step="5">
-          </label>
-          <label>
-            Opponent difficulty
-            <span id="difficulty-value">Balanced</span>
-            <input id="difficulty" type="range" min="1" max="5" value="3" step="1">
-          </label>
-          <label>
-            Portugal chance creation
-            <span id="creation-value">Strong</span>
-            <input id="creation" type="range" min="1" max="5" value="4" step="1">
-          </label>
-          <label>
-            Penalty likelihood
-            <span id="penalties-value">Normal</span>
-            <input id="penalties" type="range" min="1" max="5" value="3" step="1">
-          </label>
-          <label>
-            Match pressure
-            <span id="pressure-value">Knockout intensity</span>
-            <input id="pressure" type="range" min="1" max="5" value="4" step="1">
-          </label>
-        </form>
-
-        <div class="prediction-card" aria-live="polite">
-          <p class="eyebrow">Projected output</p>
-          <div class="prediction-main">
-            <div>
-              <span id="projected-goals">0.33</span>
-              <small>expected goals</small>
-            </div>
-            <div>
-              <span id="score-probability">28%</span>
-              <small>chance to score</small>
-            </div>
-          </div>
-          <div class="prediction-metrics">
-            <div>
-              <span id="projected-assists">0.07</span>
-              <small>expected assists</small>
-            </div>
-            <div>
-              <span id="projected-shots">2.7</span>
-              <small>projected shots</small>
-            </div>
-            <div>
-              <span id="confidence-band">Low-mid</span>
-              <small>confidence band</small>
-            </div>
-          </div>
-          <p class="prediction-summary" id="prediction-summary"></p>
+    <!-- Predictions -->
+    <div id="tab-predictions" class="tab-panel">
+      <section>
+        <div class="section-header">
+          <h2>Upcoming Group Stage Predictions</h2>
+          <span class="subtitle">Based on career rates, age curve &amp; opponent strength</span>
         </div>
-      </div>
-    </section>
+        <div class="card-grid" id="upcoming-predictions"></div>
+      </section>
 
-    <section class="section" id="timeline">
-      <div class="section-heading">
-        <p class="eyebrow">Trendline</p>
-        <h2>Goals by tournament</h2>
-        <p>Ronaldo's World Cup peak came in 2018, when his hat-trick against Spain shaped one of the tournament's defining matches.</p>
-      </div>
-      <div class="chart-panel">
-        <div class="bar-chart" id="goals-chart" aria-label="Bar chart of Ronaldo goals by World Cup"></div>
-      </div>
-      <div class="timeline-list" id="timeline-list"></div>
-    </section>
-  </main>
+      <section>
+        <div class="section-header">
+          <h2>Knockout Stage Forecast</h2>
+          <span class="subtitle">Conditional predictions if Portugal advances</span>
+        </div>
+        <div class="card-grid" id="knockout-predictions"></div>
+      </section>
 
-  <footer class="footer">
-    <p>
-      Data focuses on senior men's FIFA World Cup finals appearances. Prediction output is
-      an explanatory model built from historical tournament rates and user-selected context.
-    </p>
-  </footer>
+      <section>
+        <div class="card" style="font-size:0.85rem;color:var(--muted)">
+          <strong style="color:var(--text)">How predictions work:</strong>
+          The model blends Ronaldo's career World Cup goal rate (0.35 gpg), recent tournament form
+          (2022–2026), an age-decay factor for his current age (41), and opponent FIFA ranking strength.
+          Expected goals use a Poisson distribution. Knockout probabilities reflect Portugal's estimated
+          advancement chances based on group standings and squad strength.
+        </div>
+      </section>
+    </div>
 
-  <script src="script.js"></script>
+    <!-- Charts -->
+    <div id="tab-charts" class="tab-panel">
+      <section>
+        <div class="chart-row">
+          <div class="card">
+            <div class="chart-container">
+              <canvas id="goals-chart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="chart-container">
+              <canvas id="age-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>Ronaldo World Cup Tracker · Stats as of 17 June 2026 · Predictions are statistical estimates, not guarantees.</p>
+      <p style="margin-top:0.25rem">Data sources: FIFA, ESPN, Wikipedia · Built for Portugal's 2026 campaign</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -1,36 +1,49 @@
 # Ronaldo World Cup Tracker
 
-A dependency-free static website that tracks Cristiano Ronaldo's FIFA World Cup
-stats and projects a future match performance from historical tournament rates.
+A website that tracks **Cristiano Ronaldo's** FIFA World Cup career statistics and predicts his performances in the 2026 tournament.
 
 ## Features
 
-- Career summary cards for appearances, goals, assists, minutes, and per-90 rates
-- Tournament-by-tournament World Cup table from 2006 through 2022
-- Interactive prediction panel for expected goals, assists, shots, scoring chance,
-  and confidence band
-- Responsive layout that works on desktop and mobile
+- **Career dashboard** — 23 appearances, 8 goals, 2 assists across 6 World Cups (2006–2026)
+- **Tournament timeline** — year-by-year breakdown with results and stats
+- **Match log** — every World Cup appearance with goals, assists, minutes, and notes
+- **Performance predictions** — upcoming group matches (Uzbekistan, Colombia) and knockout forecasts
+- **Analytics charts** — goals per tournament and scoring rate by age
 
-## Run locally
+## Quick start
 
-Open `index.html` in a browser, or serve the folder with any static file server:
+Serve the site locally (requires Python 3):
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8000`.
+Then open [http://localhost:8080](http://localhost:8080).
+
+Or use any static file server — no build step required.
 
 ## Prediction model
 
-The forecast starts with Ronaldo's historical World Cup goals and assists per 90
-minutes, weights recent tournament output more heavily, then adjusts for:
+Predictions combine:
 
-- expected minutes
-- opponent difficulty
-- Portugal chance creation
-- penalty likelihood
-- match pressure
+1. Career World Cup goal rate (35% weight)
+2. Recent tournament form — last 3 editions (45% weight)
+3. Age-adjusted baseline (20% weight, decay after peak age 33)
+4. Opponent strength (FIFA ranking proxy)
+5. Stage difficulty multiplier (knockout rounds reduce expected output)
 
-The result is a scenario estimate for exploration and should not be treated as a
-guarantee or betting model.
+The result is a scenario estimate for exploration and should not be treated as a guarantee or betting model.
+
+## Project structure
+
+```
+├── index.html          # Main page
+├── css/styles.css      # Styling
+├── data/stats.js       # Ronaldo WC data
+├── js/predictor.js     # Prediction engine
+└── js/app.js           # UI rendering
+```
+
+## Data
+
+Stats are current through Portugal's opening 2026 World Cup match vs DR Congo (17 June 2026).
