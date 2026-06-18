@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronaldo World Cup Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Ronaldo World Cup Tracker home">
+        <span class="brand-mark">CR7</span>
+        <span>World Cup Tracker</span>
+      </a>
+      <div class="nav-links">
+        <a href="#stats">Stats</a>
+        <a href="#prediction">Prediction</a>
+        <a href="#timeline">Timeline</a>
+      </div>
+    </nav>
+
+    <section class="hero-grid" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Portugal • FIFA World Cup • 2006-2022</p>
+        <h1>Track Cristiano Ronaldo's World Cup record and project his next match.</h1>
+        <p class="hero-intro">
+          Explore tournament-by-tournament output, scoring trends, and a scenario-based
+          performance forecast that responds to minutes, opponent difficulty, Portugal's
+          chance creation, penalties, and match pressure.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#prediction">Predict a performance</a>
+          <a class="button secondary" href="#stats">View career stats</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Career summary">
+        <span class="card-kicker">World Cup career</span>
+        <div class="total-goals" id="hero-goals">8</div>
+        <p>goals across five tournaments</p>
+        <div class="quick-stats" id="quick-stats"></div>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="stats">
+      <div class="section-heading">
+        <p class="eyebrow">Career snapshot</p>
+        <h2>World Cup production at a glance</h2>
+        <p>
+          Ronaldo became the first men's player to score in five World Cups. The tracker
+          highlights his goals, appearances, minutes, and direct goal involvement by tournament.
+        </p>
+      </div>
+
+      <div class="stat-grid" id="career-cards" aria-label="Career totals"></div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Tournament table</p>
+            <h3>Stats by World Cup</h3>
+          </div>
+          <span class="pill">Public tournament records</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Host</th>
+                <th>Age</th>
+                <th>Apps</th>
+                <th>Starts</th>
+                <th>Minutes</th>
+                <th>Goals</th>
+                <th>Assists</th>
+                <th>G+A/90</th>
+                <th>Portugal finish</th>
+              </tr>
+            </thead>
+            <tbody id="stats-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split" id="prediction">
+      <div class="section-heading sticky-copy">
+        <p class="eyebrow">Forecast lab</p>
+        <h2>Predict Ronaldo's next World Cup performance</h2>
+        <p>
+          This model is intentionally transparent: it starts from Ronaldo's historical
+          World Cup per-90 rates, weights recent tournaments more heavily, then adjusts
+          for the match situation you choose.
+        </p>
+        <ul class="model-notes">
+          <li>Best used as a scenario estimate, not a betting or certainty tool.</li>
+          <li>Assumes Ronaldo is available and selected for Portugal.</li>
+          <li>Penalty likelihood increases goal expectation more than open-play assists.</li>
+        </ul>
+      </div>
+
+      <div class="prediction-panel">
+        <form class="controls" id="prediction-form">
+          <label>
+            Expected minutes
+            <span id="minutes-value">70</span>
+            <input id="minutes" type="range" min="10" max="120" value="70" step="5">
+          </label>
+          <label>
+            Opponent difficulty
+            <span id="difficulty-value">Balanced</span>
+            <input id="difficulty" type="range" min="1" max="5" value="3" step="1">
+          </label>
+          <label>
+            Portugal chance creation
+            <span id="creation-value">Strong</span>
+            <input id="creation" type="range" min="1" max="5" value="4" step="1">
+          </label>
+          <label>
+            Penalty likelihood
+            <span id="penalties-value">Normal</span>
+            <input id="penalties" type="range" min="1" max="5" value="3" step="1">
+          </label>
+          <label>
+            Match pressure
+            <span id="pressure-value">Knockout intensity</span>
+            <input id="pressure" type="range" min="1" max="5" value="4" step="1">
+          </label>
+        </form>
+
+        <div class="prediction-card" aria-live="polite">
+          <p class="eyebrow">Projected output</p>
+          <div class="prediction-main">
+            <div>
+              <span id="projected-goals">0.33</span>
+              <small>expected goals</small>
+            </div>
+            <div>
+              <span id="score-probability">28%</span>
+              <small>chance to score</small>
+            </div>
+          </div>
+          <div class="prediction-metrics">
+            <div>
+              <span id="projected-assists">0.07</span>
+              <small>expected assists</small>
+            </div>
+            <div>
+              <span id="projected-shots">2.7</span>
+              <small>projected shots</small>
+            </div>
+            <div>
+              <span id="confidence-band">Low-mid</span>
+              <small>confidence band</small>
+            </div>
+          </div>
+          <p class="prediction-summary" id="prediction-summary"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="section-heading">
+        <p class="eyebrow">Trendline</p>
+        <h2>Goals by tournament</h2>
+        <p>Ronaldo's World Cup peak came in 2018, when his hat-trick against Spain shaped one of the tournament's defining matches.</p>
+      </div>
+      <div class="chart-panel">
+        <div class="bar-chart" id="goals-chart" aria-label="Bar chart of Ronaldo goals by World Cup"></div>
+      </div>
+      <div class="timeline-list" id="timeline-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Data focuses on senior men's FIFA World Cup finals appearances. Prediction output is
+      an explanatory model built from historical tournament rates and user-selected context.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
