@@ -1,0 +1,64 @@
+{
+  "tournaments": [
+    {
+      "year": 2006,
+      "host": "Germany",
+      "age": 21,
+      "apps": 6,
+      "starts": 6,
+      "minutes": 484,
+      "goals": 1,
+      "assists": 0,
+      "finish": "4th place",
+      "note": "First World Cup goal, a penalty against Iran."
+    },
+    {
+      "year": 2010,
+      "host": "South Africa",
+      "age": 25,
+      "apps": 4,
+      "starts: 4,
+      "minutes": 360,
+      "goals": 1,
+      "assists": 1,
+      "finish": "Round of 16",
+      "note": "Scored in Portugal's 7-0 win over North Korea."
+    },
+    {
+      "year": 2014,
+      "host": "Brazil",
+      "age": 29,
+      "apps": 3,
+      "starts": 3,
+      "minutes": 270,
+      "goals": 1,
+      "assists": 1,
+      "finish": "Group stage",
+      "note": "Set up a late equalizer against the United States and scored against Ghana."
+    },
+    {
+      "year": 2018,
+      "host": "Russia",
+      "age": 33,
+      "apps": 4,
+      "starts": 4,
+      "minutes": 360,
+      "goals": 4,
+      "assists": 0,
+      "finish": "Round of 16",
+      "note": "Delivered a hat-trick against Spain and a winner against Morocco."
+    },
+    {
+      "year": 2022,
+      "host": "Qatar",
+      "age": 37,
+      "apps": 5,
+      "starts": 3,
+      "minutes": 291,
+      "goals": 1,
+      "assists": 0,
+      "finish": "Quarter-finals",
+      "note": "Became the first men's player to score in five World Cups."
+    }
+  ]
+}
